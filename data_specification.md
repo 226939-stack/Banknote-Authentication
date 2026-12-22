@@ -1,38 +1,27 @@
-# Data Specification for Banknote Authentication
+# Banknote input and model contract
 
-## 1. Dataset Information
-- **Dataset Name**: Banknote Authentication Dataset
-- **Source**: UCI Machine Learning Repository
-- **Total Instances**: 1,372
-- **Input Features**: 4
-- **Output Classes**: 2 (Binary Classification)
+Source: [UCI Banknote Authentication](https://archive.ics.uci.edu/dataset/267/banknote+authentication). The project uses 0 = genuine, 1 = forged (positive class). The UCI overview describes both classes without explicitly assigning the numeric codes.
 
-## 2. Input Features
-The model requires exactly 4 numerical input features. The features must be provided in the following exact order:
-1. **variance** (Float) - Variance of Wavelet Transformed Image
-2. **skewness** (Float) - Skewness of Wavelet Transformed Image
-3. **curtosis** (Float) - Curtosis of Wavelet Transformed Image
-4. **entropy** (Float) - Entropy of Image
+## Application input
 
-*(Note: Keep the original spelling "curtosis" as it is used in the dataset and code, do not change to "kurtosis")*
+Supply four finite real values in original units in this order: variance, skewness, curtosis, entropy. Keep the source spelling curtosis. Allow negative values. Reject missing, boolean, textual and non-finite inputs. No business-specific hard bounds have been established. Flag unusually large inputs for review and handle errors without displaying stale predictions.
 
-## 3. Target Variable
-- **0** = Genuine Banknote (真币)
-- **1** = Forged Banknote (假币)
+## Inference
 
-## 4. Input Requirements
-- Exactly four numerical values must be provided.
-- All values must be finite numbers (no missing values, no NaN, no Infinity).
-- Inputs must follow the specified feature order.
+Load the trusted saved Pipeline once. It contains StandardScaler and MLPClassifier. Do not apply a separate scaler, train at prediction time or reuse the old standalone classifier. Use class IDs from classes_ to label probabilities.
 
-## 5. Preprocessing Requirements (CRITICAL)
-- **StandardScaler**: The model was trained on standardized features. 
-- You **MUST** load the saved `standard_scaler.joblib` file (located in `data/processed/`) to transform any new user input before passing it to the MLP model.
-- **DO NOT** fit a new scaler during prediction. Use the exact same scaler saved during preprocessing.
-- Apply the same feature order (variance, skewness, curtosis, entropy) used during model training.
+```python
+import joblib
+import pandas as pd
+from input_validation import FEATURE_NAMES, validate_input
 
-## 6. Prediction Output
-The system returns:
-- Predicted Class (0 or 1)
-- Predicted Class Label (Genuine or Forged)
-- Prediction Probability (Confidence score for each class)
+model = joblib.load("models/best_model.joblib")
+
+def predict(values):
+    x = pd.DataFrame(validate_input(values), columns=FEATURE_NAMES)
+    label = int(model.predict(x)[0])
+    probabilities = dict(zip(model.classes_.tolist(), model.predict_proba(x)[0].tolist()))
+    return label, probabilities
+```
+
+The reported probabilities are model outputs. They do not establish authenticity outside this dataset.

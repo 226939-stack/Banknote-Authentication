@@ -1,0 +1,42 @@
+{
+  "model": "MLP_32_16_ReLU_LR",
+  "model_sha256": "d3f4b321cbb33106b6ff942db79513e64de6c4b9027fe56c14b702a8169d097d",
+  "raw_sha256": "564ac22b61d87388b1662adee2867e5d382aae78afb0bf5d6745c1a843174b8e",
+  "train_sha256": "f3b59b86f750b1bec5f56c39f4acd603c46d002cde3428cca401dcbdc1290188",
+  "seed": 42,
+  "sklearn": "1.9.1",
+  "configs": {
+    "MLP_16_ReLU": [
+      [
+        16
+      ],
+      "relu",
+      0.001
+    ],
+    "MLP_32_16_ReLU": [
+      [
+        32,
+        16
+      ],
+      "relu",
+      0.001
+    ],
+    "MLP_32_Tanh": [
+      [
+        32
+      ],
+      "tanh",
+      0.001
+    ],
+    "MLP_32_16_ReLU_LR": [
+      [
+        32,
+        16
+      ],
+      "relu",
+      0.01
+    ]
+  },
+  "iterations": 34,
+  "selection": "mean F1 desc, mean recall desc, population F1 SD asc, ID asc"
+}

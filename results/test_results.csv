@@ -1,0 +1,2 @@
+Model,ModelVersion,TestSHA256,N,PositiveClass,Accuracy,Precision,Recall,F1-Score,TN,FP,FN,TP
+MLP_32_16_ReLU_LR,d3f4b321cbb33106b6ff942db79513e64de6c4b9027fe56c14b702a8169d097d,b0a147244d868f90a004fe026a72fab521814ccd0c56d9afdcf656a145abc4b9,270,1,1.0,1.0,1.0,1.0,148,0,0,122
